@@ -30,4 +30,4 @@ The U.S. tables come from Ver2.162 runs, with additional SP checks on stock v2.0
 
 Tracker refers to the [original OutbreakTracker](https://github.com/madgamer98/OutbreakTracker#credits), which credits Fothsid, killme, phoe-nix and madgamer98. DX notes refers to this project's address research. These sources do not name every individual address finder.
 
-BahamutVoid wrote the RetroAchievements notes linked in the tables. The credits use the File 1 and File 2 note snapshots from October 23–24, 2026.
+BahamutVoid wrote the RetroAchievements notes linked in the tables.
