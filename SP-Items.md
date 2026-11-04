@@ -4,7 +4,9 @@ SP collection counters, item IDs and room records.
 
 [Memory Addresses](Memory-Addresses)
 
-SP records belong to the loaded room. The list pointers are on [Items](Items). Collection also depends on the game's other item checks.
+Japanese and U.S. File 1 share the File 1 item names and IDs. Japanese and U.S. File 2 share the separate File 2 catalog. Each release has its own RAM addresses.
+
+SP records are allocated as rooms load, so an individual item's record address can change. Follow the release's [list pointer](Items) and match the item ID to find its current record. Collection also depends on the game's other item checks.
 
 ## Japanese File 1
 
@@ -63,11 +65,13 @@ SP records belong to the loaded room. The list pointers are on [Items](Items). C
 
 Each game has 260 SP IDs. Use the ID to identify an entry in the collected-ID list or a room record. Read only as many list entries as the collected count; ID 0 is valid.
 
-The collection reads below use the U.S. releases' history flags. Read the byte and test the mask: a nonzero result means the history bit is set.
+The collection reads in the tables use U.S. history flags. Read the byte and test the mask: a nonzero result means the history bit is set.
 
 ### File 1 items
 
-Names and collection bits: [BahamutVoid's File 1 notes](https://retroachievements.org/codenotes.php?g=5761).
+Shared catalog for Japanese and U.S. File 1. Regional runtime reads: [Japanese File 1](#japanese-file-1) and [U.S. File 1](#us-file-1).
+
+Names and U.S. collection bits: [BahamutVoid's File 1 notes](https://retroachievements.org/codenotes.php?g=5761).
 
 #### Kevin
 
@@ -396,7 +400,9 @@ Names and collection bits: [BahamutVoid's File 1 notes](https://retroachievement
 
 ### File 2 items
 
-Names and collection bits: [BahamutVoid's File 2 notes](https://retroachievements.org/codenotes.php?g=5762).
+Shared catalog for Japanese and U.S. File 2. Regional runtime reads: [Japanese File 2](#japanese-file-2).
+
+Names and U.S. collection bits: [BahamutVoid's File 2 notes](https://retroachievements.org/codenotes.php?g=5762).
 
 #### Kevin
 
