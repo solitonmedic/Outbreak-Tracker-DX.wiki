@@ -5,6 +5,8 @@
 - [Players](Players)
 - [Virus and Recovery](Virus-and-Recovery)
 - [Items](Items)
+- [Inventory](Inventory)
+- [Inventory Item IDs](Inventory-Item-IDs)
 - [SP Items](SP-Items)
 - [Enemies](Enemies)
 - [Doors](Doors)

@@ -4,7 +4,7 @@ Player HP, character IDs, positions and movement values.
 
 [Memory Addresses](Memory-Addresses)
 
-See [Items](Items) for inventory slots and [Virus and Recovery](Virus-and-Recovery) for infection values.
+See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-and-Recovery) for infection values.
 
 ## Japanese File 1
 
