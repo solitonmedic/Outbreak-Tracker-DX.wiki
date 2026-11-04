@@ -1,27 +1,33 @@
 # Memory Addresses
 
-Brief references for Japanese File 1, U.S. File 1 and Japanese File 2.
+Memory addresses for Japanese File 1, U.S. File 1 and Japanese File 2.
 
-- [Players](Players) — Player identity, health, position, status and attributes.
-- [Virus and Recovery](Virus-and-Recovery) — Infection values and recovery effect timers.
-- [Items](Items) — Inventories, equipped items, pickups and room item records.
-- [SP Items](SP-Items) — Special item collection state and loaded-room interaction records.
-- [Enemies](Enemies) — Enemy slots, health, identity and list records.
-- [Doors](Doors) — Door health and lock state words.
-- [Rooms and Lobby](Rooms-and-Lobby) — Room listings, lobby players, occupancy and room authority.
-- [Scenario and Timers](Scenario-and-Timers) — Scenario identity, difficulty, state and countdowns.
-- [Puzzles](Puzzles) — Puzzle selection bytes, codes and puzzle-specific timers.
-- [Events and Results](Events-and-Results) — Member Data events, completion flags and result counters.
-- [Release and Update](Release-and-Update) — Release identification and community update variables.
+- [Players](Players): Player HP, character IDs, positions and movement values.
+- [Virus and Recovery](Virus-and-Recovery): Virus counters, infection limits and recovery timers.
+- [Items](Items): Inventory slots, equipped items and pickups.
+- [SP Items](SP-Items): SP collection counters, item IDs and room records.
+- [Enemies](Enemies): Enemy HP, IDs, flags and spawn records.
+- [Doors](Doors): Door HP and lock flags.
+- [Rooms and Lobby](Rooms-and-Lobby): Room lists, player counts, lobby cards and room masters.
+- [Scenario and Timers](Scenario-and-Timers): Scenario IDs, difficulty, game state and countdowns.
+- [Puzzles](Puzzles): Puzzle codes, selectors and timers.
+- [Events and Results](Events-and-Results): Member Data logs, scores and clear bonuses.
+- [Release and Update](Release-and-Update): Game release markers and Ver2.162 update settings.
 
-## Conventions
+## Reading the tables
 
-Addresses are hexadecimal offsets in PS2 EE RAM, not PCSX2 host-process addresses. Relative offsets name their structure. `u8/u16/u32` are unsigned integers, `i32` is signed, and `f32` is a 32-bit float; multi-byte data is little-endian. Array strides are bytes.
+Addresses are hexadecimal offsets in PS2 EE RAM. A label such as `player + offset` starts from that structure's base address. Stride is the distance in bytes between array entries.
 
-Each field has one topic page. Shared meanings at the same address are aliases in one row; related pages link to the owner. Equal offsets in different structures or releases identify different fields.
+`u8`, `u16` and `u32` are unsigned integers. `i32` is a signed 32-bit integer; `f32` is a 32-bit float. Multi-byte values use little-endian order.
 
-**Documented** means present in tracker source. **Supported** and **validated** retain the research database status; neither automatically means every player, scenario or setting was compared with the live game. Unresolved research addresses are omitted.
+## Releases
 
-Japanese releases: File 1 SLPM-65428 / 1.04; File 2 SLPM-65692 / 1.03. U.S. File 1: SLUS-20765 / 2.00. The general U.S. map was researched with community update Ver2.162; later Single Player SP checks also cover stock v2.00, without establishing stock compatibility for every field. No U.S. File 2 map is included.
+Japanese File 1: SLPM-65428 / 1.04. U.S. File 1: SLUS-20765 / 2.00. Japanese File 2: SLPM-65692 / 1.03.
 
-Player, pickup, enemy and room anchors are defined on their owning pages. Pointer targets can move; an example object address is not a permanent field.
+The U.S. tables come from Ver2.162 runs, with additional SP checks on stock v2.00 in Single Player. Those SP checks cover only the fields they used.
+
+## Credits
+
+Tracker refers to the [original OutbreakTracker](https://github.com/madgamer98/OutbreakTracker#credits), which credits Fothsid, killme, phoe-nix and madgamer98. DX notes refers to this project's address research. These sources do not name every individual address finder.
+
+BahamutVoid wrote the RetroAchievements notes linked in the tables. The credits use the File 1 and File 2 note snapshots from October 23–24, 2026.
