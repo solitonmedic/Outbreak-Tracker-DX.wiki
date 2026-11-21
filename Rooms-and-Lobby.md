@@ -12,7 +12,7 @@ Player offsets use the bases on [Players](Players).
 | --- | --- | --- | --- |
 | `0x0023BE14` | u8 | Players present | Tracker / DX notes |
 | `0x003065AC` | u16 | Loaded gameplay room ID | DX notes |
-| `0x0048BF7D` | u8 | Local player slot, counted from zero; can change during Single Player | DX notes |
+| `0x0048BF7D` | u8 | Local player slot, counted from zero; Local player slot (zero-based); can change in Single Player | DX notes |
 | `0x005FFFDA` | u16 | Host-room maximum players | Tracker / DX notes |
 | `0x0060292A` | u16 | Host-room difficulty | Tracker / DX notes |
 | `0x00629600` | base | Room-list entry 1 (stride 0x15C) | Tracker |
@@ -65,7 +65,7 @@ Player offsets use the bases on [Players](Players).
 | Address / offset | Type | Description | Credit |
 | --- | --- | --- | --- |
 | `0x003243DC` | u16 | Loaded gameplay room ID | DX notes |
-| `0x004BADED` | u8 | Local player slot, counted from zero; can change during Single Player | DX notes |
+| `0x004BADED` | 1 byte | Game Local Slot; Local player slot (zero-based); can change in Single Player | DX notes |
 | `0x004BAEA0` | 1 byte | Players present / survivor count; room occupancy uses a separate table | DX notes |
 | `0x00648EE6` | u16 count, u16 maximum; stride 0x34 | Host-room player count and limit; index by room number minus one | DX notes |
 | `0x006A3E7A` | 2 bytes | Host-room player limit | DX notes |
@@ -134,4 +134,4 @@ Player offsets use the bases on [Players](Players).
 | `room-list entry +0x16` | u16 | Room version | Tracker |
 | `room-list entry +0x18` | unspecified | Unused room title offset | Tracker |
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).

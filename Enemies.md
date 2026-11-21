@@ -4,6 +4,10 @@ Enemy HP, IDs, flags and spawn records.
 
 [Memory Addresses](Memory-Addresses)
 
+Actor positions need enabled and in-game flags, positive maximum HP, and HP no greater than maximum HP. Inactive slots can retain old coordinates. A zero-HP actor may remain allocated.
+
+X/Z and room offsets were checked against saved runs for all three releases. The U.S. legacy table starts at the last slot and uses a negative stride. The 80-entry enemy list and the 12 actor slots serve different purposes; list entries need not have a live actor.
+
 ## Japanese File 1
 
 | Address / offset | Type | Description | Credit |
@@ -25,6 +29,9 @@ Enemy HP, IDs, flags and spawn records.
 | `enemy +0x1` | u8 | Enemy in-game flag | Tracker |
 | `enemy +0x3` | u8 | Enemy name ID | Tracker |
 | `enemy +0x32` | unspecified | Unused enemy status offset | Tracker |
+| `enemy +0x38` | f32 | Horizontal X coordinate | DX notes |
+| `enemy +0x40` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
+| `enemy +0x1E2` | u8 | Enemy room ID | DX notes |
 | `enemy +0x544` | u16 | Current enemy HP | Tracker |
 | `enemy +0x546` | u16 | Maximum enemy HP | Tracker |
 | `enemy +0xBBA` | u8 | Enemy type | Tracker |
@@ -55,6 +62,9 @@ Enemy HP, IDs, flags and spawn records.
 | `0x0074F26E` | 2 bytes; stride 0x60; 80 elements | Maximum enemy HP | DX notes |
 | `0x0074F272` | 1 byte; stride 0x60; 80 elements | Enemy room ID | DX notes |
 | `0x0074F295` | 1 byte; stride 0x60; 80 elements | Enemy status | DX notes |
+| `enemy +0x38` | f32 | Horizontal X coordinate | DX notes |
+| `enemy +0x40` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
+| `enemy +0x1E2` | u8 | Enemy room ID | DX notes |
 
 ## Japanese File 2
 
@@ -77,6 +87,9 @@ Enemy HP, IDs, flags and spawn records.
 | `enemy +0x1` | u8 | Enemy in-game flag | Tracker |
 | `enemy +0x3` | u8 | Enemy name ID | Tracker |
 | `enemy +0x32` | unspecified | Unused enemy status offset | Tracker |
+| `enemy +0x38` | f32 | Horizontal X coordinate | DX notes |
+| `enemy +0x40` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
+| `enemy +0x1E2` | u8 | Enemy room ID | DX notes |
 | `enemy +0x540` | u16 | Current enemy HP | Tracker |
 | `enemy +0x542` | u16 | Maximum enemy HP | Tracker |
 | `enemy +0xBD2` | u8 | Enemy type | Tracker |
@@ -89,4 +102,4 @@ Enemy HP, IDs, flags and spawn records.
 | `enemy-list entry +0x22` | u8 | Room ID | Tracker |
 | `enemy-list entry +0x45` | u8 | Enemy status | Tracker |
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).

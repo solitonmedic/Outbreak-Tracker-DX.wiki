@@ -4,9 +4,9 @@ Pickup records, item types and room item lists.
 
 [Memory Addresses](Memory-Addresses)
 
-See [Inventory](Inventory) for carried items and [Inventory Item IDs](Inventory-Item-IDs) for item names.
+See [Inventory](Inventory) for carried items and [Inventory Item IDs](Inventory-Item-IDs) for item names. Pickup records are 60 bytes; their X/Z coordinates were checked against saved runs and the game maps.
 
-The reader scans 32 room records from `pointer target + 64 − (record size × 16)`. Each record is 196 bytes in File 1 or 192 bytes in File 2.
+The room-window reader scans 32 collision records from `pointer target + 64 − (collision record size × 16)`. Collision records are 196 bytes in File 1 or 192 bytes in File 2. They are separate from pickup records.
 
 ## Japanese File 1
 
@@ -20,6 +20,8 @@ The reader scans 32 room records from `pointer target + 64 − (record size × 1
 | `pickup +0x1` | u8 | Pickup room ID | Tracker |
 | `pickup +0x4` | u8 | Item number | Tracker |
 | `pickup +0x6` | u16 | Item type ID | Tracker |
+| `pickup +0x8` | f32 | Horizontal X coordinate | DX notes |
+| `pickup +0x10` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
 | `pickup +0x1B` | u8 | Mix state | Tracker |
 | `pickup +0x20` | u32 | Presence state | Tracker |
 | `pickup +0x24` | u16 | Item quantity | Tracker |
@@ -42,6 +44,8 @@ The reader scans 32 room records from `pointer target + 64 − (record size × 1
 | `0x003C5690` | 2 bytes; stride 0x3C; 101 elements | Item quantity | DX notes |
 | `0x003C5694` | 2 bytes; stride 0x3C; 101 elements | Pickup state | DX notes |
 | `0x0074BB50` | 24 bytes; stride 0x18; scenario-dependent elements | Item definitions for Outbreak and The Hive | DX notes |
+| `pickup +0x8` | f32 | Horizontal X coordinate | DX notes |
+| `pickup +0x10` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
 
 ## Japanese File 2
 
@@ -54,6 +58,8 @@ The reader scans 32 room records from `pointer target + 64 − (record size × 1
 | `pickup +0x1` | u8 | Pickup room ID | Tracker |
 | `pickup +0x4` | u8 | Item number | Tracker |
 | `pickup +0x6` | u16 | Item type ID | Tracker |
+| `pickup +0x8` | f32 | Horizontal X coordinate | DX notes |
+| `pickup +0x10` | f32 | Horizontal map Y coordinate (world Z) | DX notes |
 | `pickup +0x1B` | u8 | Mix state | Tracker |
 | `pickup +0x20` | u32 | Presence state | Tracker |
 | `pickup +0x24` | u16 | Item quantity | Tracker |
@@ -61,4 +67,4 @@ The reader scans 32 room records from `pointer target + 64 − (record size × 1
 | `room window record +0x0` | u8 | Pickup reference | Tracker |
 | `room window record +0xA` | u16 | Room item enabled/state word | Tracker |
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).

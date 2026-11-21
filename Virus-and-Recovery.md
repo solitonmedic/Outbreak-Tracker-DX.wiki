@@ -8,6 +8,10 @@ Player offsets use the bases on [Players](Players).
 
 Virus percentage = raw infection ÷ character maximum × 100. Timer units are unspecified unless listed.
 
+Japanese File 2 online human partners send four infection bands: below 50%, 50–<80%, 80–<90%, and 90% upward. The receiver reconstructs 0/50/80/90% of the character maximum, then adds 5 to the raw counter. An apparent 0.00% partner reading can therefore mean anything below 50%. Local infection still uses the exact counter.
+
+The band conversion was traced in disc code; saved online samples exercised only the lowest band. File 1 has not been checked for this behavior.
+
 ## Japanese File 1
 
 | Address / offset | Type | Description | Credit |
@@ -39,4 +43,4 @@ Virus percentage = raw infection ÷ character maximum × 100. Timer units are un
 | `player +0xBCE` | u16 | Herb effect timer | Tracker |
 | `player +0xC6A` | u16 | Bleeding timer | Tracker |
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).

@@ -6,6 +6,12 @@ Player HP, character IDs, positions and movement values.
 
 See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-and-Recovery) for infection values.
 
+Use the [local-slot byte](Rooms-and-Lobby) to identify YOU; the first enabled actor can be another player. World X/Z are horizontal; tables call Z “map Y.” See [Map Coordinates](Map-Coordinates) for projection and floor selection.
+
+Japanese File 2 online partners can keep moving while their in-game flag is zero outside your room. Enabled, room and coordinate checks still matter. File 1 has not been checked for this behavior.
+
+A changed voice ID or a renewed duration can mark a new voice event. Automatic lines can also trigger it. Duration is signed; a live ad-lib comparison remains open.
+
 ## Japanese File 1
 
 | Address / offset | Type | Description | Credit |
@@ -17,6 +23,7 @@ See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-an
 | `player +0x0` | u8 | Player enabled flag | Tracker |
 | `player +0x1` | u8 | Player in-game flag | Tracker |
 | `player +0x38` | f32 | Horizontal X coordinate | Tracker |
+| `player +0x3C` | f32 | Height | DX notes |
 | `player +0x40` | f32 | Horizontal map Y coordinate | Tracker |
 | `player +0x50` | f32 | Facing direction, map Y component | DX notes |
 | `player +0x70` | f32 | Facing direction, map X component | DX notes |
@@ -30,6 +37,8 @@ See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-an
 | `player +0xBB4` | u8 | Character name ID | Tracker |
 | `player +0xBC0` | f32 | Movement speed | Tracker |
 | `player +0xBC4` | f32 | Attack power | Tracker |
+| `player +0xDB4` | u32 | Voice-event ID | DX notes |
+| `player +0xDBC` | i16 | Voice duration countdown | DX notes |
 
 ## U.S. File 1
 
@@ -54,8 +63,11 @@ See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-an
 | `0x004A67F0` | 4 bytes; stride 0x10E0; 4 elements | Movement speed | DX notes |
 | `0x004A67F4` | 4 bytes; stride 0x10E0; 4 elements | Attack power | DX notes |
 | `0x004A68E0` | 4 bytes | Walk through walls value (A) | DX notes |
+| `player +0x3C` | f32 | Height | DX notes |
 | `player +0x50` | f32 | Facing direction, map Y component | DX notes |
 | `player +0x70` | f32 | Facing direction, map X component | DX notes |
+| `player +0xDB4` | u32 | Voice-event ID | DX notes |
+| `player +0xDBC` | i16 | Voice duration countdown | DX notes |
 
 ## Japanese File 2
 
@@ -84,5 +96,7 @@ See [Inventory](Inventory) for inventory slots and [Virus and Recovery](Virus-an
 | `player +0xBD4` | f32 | Critical bonus | Tracker |
 | `player +0xBD8` | f32 | Movement speed | Tracker |
 | `player +0xBDC` | f32 | Attack power | Tracker |
+| `player +0xDC4` | u32 | Voice-event ID | DX notes |
+| `player +0xDCC` | i16 | Voice duration countdown | DX notes |
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).

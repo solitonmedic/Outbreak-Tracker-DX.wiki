@@ -4,7 +4,7 @@ Door HP and lock flags.
 
 [Memory Addresses](Memory-Addresses)
 
-Door numbers follow the tracker's slots. Doors that share an address appear in the same row.
+Door numbers follow the tracker's slots. Doors that share an address appear in the same row. [Interaction Records](Interaction-Records) has lock-pick progress; door HP measures damage separately.
 
 ## Japanese File 1
 
@@ -149,6 +149,6 @@ HP and lock flags are separate `u16` reads. Shared flag words contain state for 
 | [Desperate Times](https://wiki.obsrv.org/index.php?n=Main.DesperateTimes): B1F East Hall → Autopsy Room | `0x004779A0` | `0x00490294` | Tracker |
 | [Desperate Times](https://wiki.obsrv.org/index.php?n=Main.DesperateTimes): B1F West Hall → Kennel | `0x00477A62` | `0x004902C4` | Tracker |
 
-Addresses come from the tracker’s [File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h#L141) and [File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h#L171) definitions; U.S. File 1 uses the existing translated profile. Door locations follow the [OBSRV community charts](https://wiki.obsrv.org/index.php?n=Main.Outbreak) and [tracker lockpick hints](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/PlayerCard.lua#L137). The East Office door is an additional tracker hint. [Finder credits](Memory-Addresses#credits).
+Addresses come from the tracker’s [File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h#L141) and [File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h#L171) definitions; U.S. File 1 uses the existing translated profile. Door locations follow the [OBSRV community charts](https://wiki.obsrv.org/index.php?n=Main.Outbreak) and [tracker lockpick hints](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/PlayerCard.lua#L137). The East Office door is an additional tracker hint. [Finder credits](Memory-Addresses#credits).
 
-Sources: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/92b5ec33f8f9dbb8f3d28bb2032bbb14b62a1093/sources/main.c). [Credits](Memory-Addresses#credits).
+Published tracker source: [Japanese File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1Addr.h), [Japanese File 2](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F2Addr.h), [U.S. File 1](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/F1USAddr.h), [reader](https://github.com/solitonmedic/Outbreak-Tracker-DX/blob/79526050fbae2ecc98ede3c88a9805dc3187468b/sources/main.c). DX additions also use disc-code and saved-run research. [Credits](Memory-Addresses#credits).
